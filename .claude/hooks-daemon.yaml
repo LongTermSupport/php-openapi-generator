@@ -7,6 +7,7 @@ daemon:
     enabled: true
     strict_mode: true
     log_validation_errors: true
+  expected_version: "3.80.6"  # daemon version this project expects; `provision.sh` installs exactly this
 handlers:
   pre_tool_use:
     destructive_git:
@@ -33,8 +34,6 @@ handlers:
     pipe_blocker:
       enabled: true
       priority: 15
-      options:
-        command_redirection: true
     worktree_file_copy:
       enabled: true
       priority: 16
@@ -87,8 +86,6 @@ handlers:
     gh_issue_comments:
       enabled: true
       priority: 40
-      options:
-        command_redirection: true
     global_npm_advisor:
       enabled: true
       priority: 42
@@ -107,8 +104,6 @@ handlers:
     npm_command:
       enabled: false
       priority: 50
-      options:
-        command_redirection: true
     markdown_organization:
       enabled: true
       priority: 51
@@ -185,19 +180,10 @@ handlers:
     task_completion_checker:
       enabled: true
       priority: 20
-    hedging_language_detector:
-      enabled: true
-      priority: 30
-    dismissive_language_detector:
-      enabled: true
-      priority: 58
   status_line:
     model_context:
       enabled: true
       priority: 10
-    thinking_mode:
-      enabled: true
-      priority: 12
     current_time:
       enabled: true
       priority: 14
@@ -219,3 +205,16 @@ handlers:
     usage_tracking:
       enabled: true
       priority: 60
+pseudo_events:
+  nitpick:
+    enabled: true
+    triggers:
+      - "pre_tool_use:1/5"
+      - "stop:1/1"
+    handlers:
+      hedging_language:
+        enabled: true
+        priority: 30
+      dismissive_language:
+        enabled: true
+        priority: 58

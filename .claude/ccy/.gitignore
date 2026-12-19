@@ -4,3 +4,6 @@
 !.gitignore
 !Dockerfile
 !allowed-hostnames
+!ccy.env
+!claude-supervise.py
+!claude-supervise
